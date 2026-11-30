@@ -49,7 +49,7 @@ textarea{min-height:90px;resize:vertical}
 .av{width:34px;height:34px;border-radius:50%;background:#f0b45522;border:1px solid #f0b45566;color:#f0b455;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
 .top .who{font-size:14px;opacity:.95}
 .top .btn{background:none;color:#f1e9dc;border:1px solid #ffffff44;border-radius:8px}
-.top .btn:hover{background:#ffffff14}
+@media (hover:hover){.top .btn:hover{background:#ffffff14}}
 .wrap{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 5vw;max-width:1100px;margin:0 auto}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}.side{display:flex;gap:8px;overflow-x:auto}}
 .side button{display:block;width:100%;text-align:left;background:var(--card);border:0;border-left:3px solid transparent;padding:11px 14px;color:var(--text);font-size:14px;white-space:nowrap}
@@ -73,7 +73,7 @@ textarea{min-height:90px;resize:vertical}
 .acts{display:flex;gap:8px}
 .empty{color:var(--muted);padding:24px 0;text-align:center;font-size:14px}
 .modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.mbox{background:var(--card);border-radius:12px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto}
+.mbox{background:var(--card);border-radius:12px;padding:22px;width:min(460px,100%);max-height:92vh;max-height:92dvh;overflow:auto}
 .mbox h3{margin:0 0 4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mact{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
@@ -82,7 +82,7 @@ textarea{min-height:90px;resize:vertical}
 #app::before{content:"";position:fixed;inset:-30px;z-index:-1;background:linear-gradient(#000000a6,#000000a6),var(--photo) center/cover no-repeat;filter:blur(10px)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .abtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;transition:transform .15s}
-.abtn:hover{transform:translateY(-2px)}
+@media (hover:hover){.abtn:hover{transform:translateY(-2px)}}
 .abtn svg{width:20px;height:20px;flex:none}
 .abtn.in{background:linear-gradient(135deg,#f7c966,#e8962f);color:#2a1604;box-shadow:0 6px 16px #e8962f55}
 .abtn.out{background:#3a2a18;color:#f7c966;border:1.5px solid #e8a33d88;box-shadow:0 6px 16px #0003}
@@ -101,7 +101,7 @@ textarea{min-height:90px;resize:vertical}
 .tbox span{font-size:11px;color:var(--link);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .tbox input{background:none;border:0;padding:4px 0 0;font-size:20px;font-weight:600}
 .drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--line);border-radius:14px;padding:22px;cursor:pointer;color:var(--text)!important;margin:0!important;font-size:14px!important;text-align:center;background:var(--input)}
-.drop:hover{border-color:var(--accent)}
+@media (hover:hover){.drop:hover{border-color:var(--accent)}}
 .drop svg{width:30px;height:30px;color:var(--link)}
 .drop small{color:var(--muted);font-size:12px}
 .mact .btn{border-radius:999px}
@@ -125,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th{background:var(--input);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:12px 14px;white-space:nowrap}
 td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 td.kg{white-space:normal;min-width:200px;max-width:320px;word-break:break-word}
-tbody tr:hover{background:var(--input)}
+@media (hover:hover){tbody tr:hover{background:var(--input)}}
 .th{width:64px;height:48px;object-fit:cover;border-radius:8px;display:block}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#f7c96633;color:var(--link)}
 .tag.lb{background:#2f4a3c;color:#f7c966}
@@ -144,7 +144,7 @@ input,textarea{border-radius:6px}
 .av{border-radius:6px;background:#e8a33d;border:0;color:#1f1206}
 .panel{border-radius:8px;box-shadow:none;border:1px solid var(--line)}
 .abtn{border-radius:6px;box-shadow:none!important;padding:12px 22px;font-size:15px;font-weight:600;border:0!important;transition:none}
-.abtn:hover{transform:none;filter:brightness(1.08)}
+@media (hover:hover){.abtn:hover{transform:none;filter:brightness(1.08)}}
 .abtn svg{display:none}
 .abtn.in{background:#e8a33d;color:#1f1206}
 .abtn.out{background:#8a4b0f;color:#fff}
@@ -164,11 +164,11 @@ th{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700;color:var
 /* tombol */
 .btn,.pill,.abtn{font-family:inherit;font-weight:600;border-radius:8px;cursor:pointer;transition:background .12s,transform .05s}
 .btn{background:#e8a33d;color:#1f1206;border:0;box-shadow:0 3px 0 #b87a1c;padding:10px 18px}
-.btn:hover{background:#efb04f}
+@media (hover:hover){.btn:hover{background:#efb04f}}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b87a1c}
 .btn.sm{padding:6px 12px;font-size:13px;box-shadow:0 2px 0 #b87a1c}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
-.btn.ghost:hover{background:var(--input)}
+@media (hover:hover){.btn.ghost:hover{background:var(--input)}}
 .btn.ghost:active{transform:none}
 .btn[data-d],.btn[data-ad]{color:#d9534f}
 .chips .btn.on{background:#e8a33d;color:#1f1206;border-color:#e8a33d;box-shadow:none}
@@ -219,7 +219,7 @@ input,textarea{font-size:16px}
 #side{display:flex;flex-direction:column;margin-top:8px}
 #side button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#fff;padding:14px 22px;font-size:14px;font-weight:600;opacity:.92;cursor:pointer}
 #side button svg{width:18px;height:18px;flex:none}
-#side button:hover{background:#ffffff1f}
+@media (hover:hover){#side button:hover{background:#ffffff1f}}
 #side button.on{background:#8f4c0a;opacity:1}
 .sbfoot{margin-top:auto;padding:22px}
 .sbfoot .btn{width:100%;background:#fff;color:#b4600f;box-shadow:none}
@@ -274,7 +274,7 @@ input,textarea{font-size:16px}
 #fJ .tbox input[type=date]{padding:4px 0 0;border:0;background:none;border-radius:0}
 .dur{font-size:12px;color:var(--muted);margin-top:8px;min-height:16px}
 .dz{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:12px;background:var(--input);cursor:pointer;text-align:center;color:var(--text)!important;margin:0!important;font-size:14px!important;padding:16px}
-.dz:hover{border-color:var(--accent)}
+@media (hover:hover){.dz:hover{border-color:var(--accent)}}
 .dz .plus{font-size:38px;line-height:1;color:var(--link)}
 .dz b{font-size:15px}
 .dz small{color:var(--muted);font-size:12px}
@@ -316,9 +316,9 @@ input,textarea{font-size:16px}
 .ac-r{font-size:13px;color:var(--muted);margin-bottom:12px}
 .cbtn{width:100%}
 .cbtn.in{background:#3fa95b;color:#fff}
-.cbtn.in:hover{background:#4bbd69}
+@media (hover:hover){.cbtn.in:hover{background:#4bbd69}}
 .cbtn.out{background:#e8862f;color:#1f1206}
-.cbtn.out:hover{background:#f09448}
+@media (hover:hover){.cbtn.out:hover{background:#f09448}}
 .libur{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .aday{padding:14px 0;border-top:1px solid var(--line)}
 .aday:first-child{border-top:0;padding-top:0}
@@ -337,8 +337,8 @@ input,textarea{font-size:16px}
 .ac-ph{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
 .libur{justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.cbtn.in:disabled:hover{background:#3fa95b}
-.cbtn.out:disabled:hover{background:#e8862f}
+@media (hover:hover){.cbtn.in:disabled:hover{background:#3fa95b}}
+@media (hover:hover){.cbtn.out:disabled:hover{background:#e8862f}}
 #pmImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mbox .sub{color:var(--muted);font-size:13px;margin:4px 0 14px}
 .at{display:inline-flex;align-items:center;gap:10px}
@@ -356,11 +356,11 @@ input,textarea{font-size:16px}
 .acard2.in .ico,.ai.g svg{color:#f0b455}
 .acard2.out .ico,.ai.o svg{color:#d9822b}
 .cbtn.in{background:#e8a33d;color:#1f1206}
-.cbtn.in:hover,.cbtn.in:disabled:hover{background:#e8a33d}
-.cbtn.in:not(:disabled):hover{background:#efb04f}
+@media (hover:hover){.cbtn.in:hover,.cbtn.in:disabled:hover{background:#e8a33d}}
+@media (hover:hover){.cbtn.in:not(:disabled):hover{background:#efb04f}}
 .cbtn.out{background:#b4600f;color:#fff}
-.cbtn.out:hover,.cbtn.out:disabled:hover{background:#b4600f}
-.cbtn.out:not(:disabled):hover{background:#c46f1c}
+@media (hover:hover){.cbtn.out:hover,.cbtn.out:disabled:hover{background:#b4600f}}
+@media (hover:hover){.cbtn.out:not(:disabled):hover{background:#c46f1c}}
 /* tombol kecil dan simpel di semua halaman */
 .btn,.btn.sm,.pill,.hero .pill,.navr .pill,.hero .row .pill,.cbtn,.acard .btn,.fsave,.sbfoot .btn,.mact .btn,.camrow .btn,.camrow label.btn,.chips .btn,.tw td .btn.sm{padding:7px 16px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:none;border-radius:999px}
 .acard .btn{padding:9px 16px}
@@ -440,7 +440,7 @@ input,textarea{font-size:16px}
 .sbsub{font-size:12px;opacity:.85;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:721px) and (max-width:1000px){.sbtop{padding:18px 14px 14px;gap:10px}.sbav{width:38px;height:38px;font-size:14px}}
 @media(max-width:720px){.sbtop{padding:12px 16px;border-bottom:0;padding-right:96px}.sbav{width:36px;height:36px;font-size:14px}}
-@media(max-width:720px){.barr{display:none}.search{max-width:none}.cam{aspect-ratio:3/4;max-height:50vh}}
+@media(max-width:720px){.barr{display:none}.search{max-width:none}.cam{aspect-ratio:3/4;max-height:50vh;max-height:50dvh}}
 
 /* Supabase: pemberitahuan, layar muat, dan pesan sukses */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1f1206;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;max-width:90vw;text-align:center}
@@ -484,10 +484,10 @@ input,textarea{font-size:16px}
 #landing .nav,#landing .hero{position:relative;z-index:2}
 #landing .nav{animation:slideDown .8s cubic-bezier(.2,.8,.2,1) backwards}
 .logo{transition:transform .3s}
-.logo:hover{transform:rotate(-2deg) scale(1.05)}
+@media (hover:hover){.logo:hover{transform:rotate(-2deg) scale(1.05)}}
 .navr a{position:relative;padding-bottom:3px}
 .navr a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#e8a33d;transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.navr a:hover::after{transform:scaleX(1)}
+@media (hover:hover){.navr a:hover::after{transform:scaleX(1)}}
 .w{display:inline-block;margin-right:.26em;animation:wordIn .8s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i) * .1s) backwards}
 .w.hl{background:linear-gradient(90deg,#fff 20%,#f7c966 45%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:wordIn .8s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i) * .1s) backwards,shine 4s linear 1.6s infinite}
 .hero p{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) 1s backwards}
@@ -505,15 +505,15 @@ input,textarea{font-size:16px}
 
 /* ---------- Tombol: responsif, naik saat disentuh, menekan saat diklik ---------- */
 .btn,.pill,.back{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .2s,opacity .2s,border-color .2s}
-.btn:hover:not(:disabled),.pill:hover{transform:translateY(-3px)}
+@media (hover:hover){.btn:hover:not(:disabled),.pill:hover{transform:translateY(-3px)}}
 .btn:active:not(:disabled),.pill:active{transform:scale(.94);transition-duration:.08s}
-.pill:not(.line):hover,.btn:not(.ghost):not(:disabled):hover{box-shadow:0 8px 20px #e8a33d55}
-.pill:hover{transform:translateY(-3px) scale(1.05)}
-.pill.line:hover{background:#ffffff1f;border-color:#fff}
-.back:hover{transform:translateX(-5px)}
-.btn.ghost:hover:not(:disabled){border-color:var(--link)}
+@media (hover:hover){.pill:not(.line):hover,.btn:not(.ghost):not(:disabled):hover{box-shadow:0 8px 20px #e8a33d55}}
+@media (hover:hover){.pill:hover{transform:translateY(-3px) scale(1.05)}}
+@media (hover:hover){.pill.line:hover{background:#ffffff1f;border-color:#fff}}
+@media (hover:hover){.back:hover{transform:translateX(-5px)}}
+@media (hover:hover){.btn.ghost:hover:not(:disabled){border-color:var(--link)}}
 .pill:not(.line)::before,.btn:not(.ghost):not(:disabled)::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);pointer-events:none}
-.pill:not(.line):hover::before,.btn:not(.ghost):not(:disabled):hover::before{animation:shineSweep .7s}
+@media (hover:hover){.pill:not(.line):hover::before,.btn:not(.ghost):not(:disabled):hover::before{animation:shineSweep .7s}}
 .ripple{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;animation:rip .65s ease-out forwards}
 
 /* ---------- Login dan Sign in ---------- */
@@ -535,26 +535,26 @@ input:focus,textarea:focus{outline:0;border-color:#e8a33d;box-shadow:0 0 0 3px #
 #side button{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) backwards;transition:background .2s,padding-left .25s}
 #side button:nth-child(1){animation-delay:.2s}#side button:nth-child(2){animation-delay:.28s}
 #side button:nth-child(3){animation-delay:.36s}#side button:nth-child(4){animation-delay:.44s}
-#side button:hover{padding-left:30px}
-#side button:hover svg{animation:wiggle .5s}
+@media (hover:hover){#side button:hover{padding-left:30px}}
+@media (hover:hover){#side button:hover svg{animation:wiggle .5s}}
 .sbav,.bigav,.av{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.sbav:hover,.bigav:hover,.av:hover{transform:scale(1.12) rotate(-4deg)}
+@media (hover:hover){.sbav:hover,.bigav:hover,.av:hover{transform:scale(1.12) rotate(-4deg)}}
 .panel{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) backwards}
 .panel:nth-child(2){animation-delay:.1s}.panel:nth-child(3){animation-delay:.2s}
 .acard2{animation:popIn .6s cubic-bezier(.34,1.56,.64,1) .15s backwards;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .acard2.out{animation-delay:.25s}
-.acard2:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0003}
+@media (hover:hover){.acard2:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0003}}
 .aday,.tw tr{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) backwards}
 .aday:nth-child(2),.tw tr:nth-child(2){animation-delay:.06s}.aday:nth-child(3),.tw tr:nth-child(3){animation-delay:.12s}
 .aday:nth-child(4),.tw tr:nth-child(4){animation-delay:.18s}.aday:nth-child(n+5),.tw tr:nth-child(n+5){animation-delay:.24s}
 .tw tr{transition:background .2s}
-.tw tr:hover{background:var(--input)}
+@media (hover:hover){.tw tr:hover{background:var(--input)}}
 .dz{transition:border-color .2s,background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
-.dz:hover{transform:scale(1.01);background:#e8a33d14}
+@media (hover:hover){.dz:hover{transform:scale(1.01);background:#e8a33d14}}
 .dz .plus{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.dz:hover .plus{transform:rotate(90deg) scale(1.2)}
+@media (hover:hover){.dz:hover .plus{transform:rotate(90deg) scale(1.2)}}
 .ac-ph,.th,.th2{transition:transform .25s}
-.ac-ph:hover,.th:hover,.th2:hover{transform:scale(1.15)}
+@media (hover:hover){.ac-ph:hover,.th:hover,.th2:hover{transform:scale(1.15)}}
 .modal{animation:fadeIn .25s}
 .mbox{animation:modalIn .4s cubic-bezier(.34,1.56,.64,1)}
 .toast{animation:toastIn .35s cubic-bezier(.34,1.56,.64,1)}
@@ -565,4 +565,63 @@ input:focus,textarea:focus{outline:0;border-color:#e8a33d;box-shadow:0 0 0 3px #
 @media (prefers-reduced-motion: reduce){
   .lbg,.orb,.dust,.w.hl,.hero .row .pill:not(.line){animation-iteration-count:1!important}
   .dust,.orb{display:none}
+}
+
+/* =====================================================================
+   PERBAIKAN TAMPILAN HP (iPhone Safari dan Android)
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,label,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh}
+#landing,#auth,#app{min-height:100vh;min-height:100dvh}
+
+/* label menu: lengkap di komputer, singkat di HP */
+#side .ls{display:none}
+
+/* tanggal dan jam: rata kiri di semua browser */
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
+input[type=date],input[type=time]{min-height:1.6em}
+
+/* iOS Safari: input tanggal dan jam bawaan tampil kosong dan rata tengah, jadi dibuat polos */
+@supports (-webkit-touch-callout:none){
+  input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;text-align:left;line-height:1.4;background:transparent}
+  .tbox{position:relative}
+  .tbox.kosong::after{content:attr(data-ph);position:absolute;left:12px;bottom:9px;font-size:20px;font-weight:600;line-height:1.4;color:var(--muted);pointer-events:none}
+}
+
+@media(max-width:720px){
+  /* ukuran huruf 16px supaya iPhone tidak memperbesar layar saat kolom diketuk */
+  input,select,textarea,.search input,.tbox input{font-size:16px}
+  .tbox.kosong::after{font-size:16px;bottom:10px}
+
+  /* menu bawah: empat kolom sama lebar, satu baris, tidak bergeser */
+  #side button{padding:9px 2px 8px;gap:4px}
+  #side button .lf{display:none}
+  #side button .ls{display:block;font-size:11px;line-height:1.2;white-space:nowrap}
+  #side button.on{box-shadow:inset 0 3px 0 #f7c966}
+
+  /* susunan sama di semua halaman */
+  .content{padding:16px 16px 92px}
+  .panel{padding:16px;margin-bottom:14px}
+  .head{margin-bottom:12px}
+  .bar{padding:10px 16px}
+  .sbtop{padding:12px 16px;padding-right:100px}
+
+  /* Login dan Sign in: kartu di tengah layar */
+  #auth{display:flex;flex-direction:column}
+  .authgrid{margin:auto 0;padding-bottom:10vh}
+  .acard{width:100%;max-width:440px;margin:0 auto}
+
+  /* gerakan latar diringankan agar tidak patah-patah di HP */
+  .orb{filter:blur(28px)}
+  .orb:nth-child(n+6){display:none}
+  .dust:nth-child(n+16){display:none}
+  #app::before,#auth::before{will-change:transform;transform:translateZ(0)}
+}
+
+/* kartu Masuk dan Pulang di layar sempit: foto pindah ke baris sendiri agar tidak menimpa tulisan */
+@media(max-width:480px){
+  .ac-top{flex-wrap:wrap}
+  .ac-info{min-width:0}
+  .ac-ph{order:3;flex:0 0 100%;width:100%;height:64px;margin-top:6px}
 }

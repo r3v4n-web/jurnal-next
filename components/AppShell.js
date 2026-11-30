@@ -9,10 +9,10 @@ import * as db from '@/lib/data';
 import { initials } from '@/lib/utils';
 
 const NAV = [
-  ['absen', 'Absensi', IconClock],
-  ['form', 'Tambah jurnal', IconPen],
-  ['jurnal', 'Riwayat jurnal', IconList],
-  ['profil', 'Profil', IconUser],
+  ['absen', 'Absensi', 'Absensi', IconClock],
+  ['form', 'Tambah jurnal', 'Tambah', IconPen],
+  ['jurnal', 'Riwayat jurnal', 'Riwayat', IconList],
+  ['profil', 'Profil', 'Profil', IconUser],
 ];
 
 export default function AppShell({ user, onLogout }) {
@@ -76,9 +76,9 @@ export default function AppShell({ user, onLogout }) {
           </div>
         </div>
         <nav id="side">
-          {NAV.map(([k, label, Icon]) => (
-            <button key={k} data-p={k} className={page === k ? 'on' : ''} onClick={() => (k === 'form' ? openForm() : go(k))}>
-              <Icon />{label}
+          {NAV.map(([k, label, short, Icon]) => (
+            <button key={k} data-p={k} aria-label={label} className={page === k ? 'on' : ''} onClick={() => (k === 'form' ? openForm() : go(k))}>
+              <Icon /><span className="lf">{label}</span><span className="ls">{short}</span>
             </button>
           ))}
         </nav>

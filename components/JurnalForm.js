@@ -58,9 +58,9 @@ export default function JurnalForm({ journals, editing, onSave, onCancel }) {
             <div className="fsec">
               <h4>Waktu</h4>
               <div className="t3">
-                <div className="tbox"><span>Tanggal</span><input type="date" id="jDate" required value={f.date} onChange={up('date')} /></div>
-                <div className="tbox"><span>Jam datang</span><input type="time" id="jIn" value={f.in} onChange={up('in')} /></div>
-                <div className="tbox"><span>Jam pulang</span><input type="time" id="jOut" value={f.out} onChange={up('out')} /></div>
+                <div className={'tbox' + (f.date ? '' : ' kosong')} data-ph="Pilih tanggal"><span>Tanggal</span><input type="date" id="jDate" required value={f.date} onChange={up('date')} /></div>
+                <div className={'tbox' + (f.in ? '' : ' kosong')} data-ph="--:--"><span>Jam datang</span><input type="time" id="jIn" value={f.in} onChange={up('in')} /></div>
+                <div className={'tbox' + (f.out ? '' : ' kosong')} data-ph="--:--"><span>Jam pulang</span><input type="time" id="jOut" value={f.out} onChange={up('out')} /></div>
               </div>
               <div className="dur" id="jDur">{dur}</div>
             </div>
