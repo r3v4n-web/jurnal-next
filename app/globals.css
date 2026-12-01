@@ -625,3 +625,47 @@ input[type=date],input[type=time]{min-height:1.6em}
   .ac-info{min-width:0}
   .ac-ph{order:3;flex:0 0 100%;width:100%;height:64px;margin-top:6px}
 }
+
+/* =====================================================================
+   ONBOARDING
+   ===================================================================== */
+@keyframes onbNext{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+@keyframes onbPrev{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.onb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:#000000b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .3s}
+.onbcard{width:min(480px,100%);max-height:92vh;max-height:92dvh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);padding:22px;animation:modalIn .45s cubic-bezier(.34,1.56,.64,1)}
+.onbtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.onbskip{background:none;border:0;color:var(--link);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0 6px 12px}
+.onbbody{padding:18px 0 6px;text-align:center}
+.onbbody.next{animation:onbNext .45s cubic-bezier(.2,.8,.2,1)}
+.onbbody.prev{animation:onbPrev .45s cubic-bezier(.2,.8,.2,1)}
+.onbico{position:relative;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:#e8a33d26;color:var(--link);display:flex;align-items:center;justify-content:center;animation:popIn .6s cubic-bezier(.34,1.56,.64,1)}
+.onbico svg{width:38px;height:38px}
+.onbico::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #e8a33d77;animation:ring 2.4s ease-out infinite}
+.onbbody h2{margin:0 0 8px;font-size:22px;line-height:1.25}
+.onbbody p{margin:0 auto;color:var(--muted);line-height:1.55;font-size:15px;max-width:390px}
+.onbbody ul{list-style:none;margin:14px auto 0;padding:0;text-align:left;max-width:380px}
+.onbbody li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:14px;line-height:1.45;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) backwards}
+.onbbody li:nth-child(1){animation-delay:.12s}.onbbody li:nth-child(2){animation-delay:.2s}.onbbody li:nth-child(3){animation-delay:.28s}
+.onbbody .tick{flex:none;width:22px;height:22px;border-radius:50%;background:#e8a33d;color:#1f1206;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.onbform{text-align:left;margin-top:14px}
+.onbdots{display:flex;justify-content:center;gap:6px;padding:16px 0 4px}
+.onbdots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s,background .3s}
+.onbdots i.on{width:26px;background:#e8a33d}
+.onbdots i.done{background:#e8a33d88}
+.onbact{display:flex;gap:10px;margin-top:12px}
+.onbact .btn{flex:1;padding:10px 16px;font-size:14px}
+@media(max-width:720px){
+  .onb{align-items:flex-end;padding:0}
+  .onbcard{width:100%;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:sheetUp .4s cubic-bezier(.2,.8,.2,1)}
+  .onbbody h2{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){.onbico::after{animation:none;opacity:0}}
+
+/* onboarding: titik progres dan tombol selalu terlihat di bawah kartu */
+.onbcard{padding-bottom:0}
+.onbfoot{position:sticky;bottom:0;background:var(--card);padding:0 0 22px}
+@media(max-width:720px){
+  .onbcard{padding-bottom:0}
+  .onbfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+}

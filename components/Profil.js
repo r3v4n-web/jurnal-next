@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { initials, shrink } from '@/lib/utils';
 
-export default function Profil({ user, P, A, J, onSaveProfile, onPhoto, onChangePassword }) {
+export default function Profil({ user, P, A, J, onSaveProfile, onPhoto, onChangePassword, onReplay }) {
   const [f, setF] = useState({
     name: user.name, nis: P.nis, kelas: P.kelas, tempat: P.tempat,
     pemb: P.pemb, mulai: P.mulai, selesai: P.selesai,
@@ -43,7 +43,7 @@ export default function Profil({ user, P, A, J, onSaveProfile, onPhoto, onChange
   return (
     <div id="pProfil">
       <div className="panel prof">
-        <div className="head"><h3>Profil saya</h3></div>
+        <div className="head"><h3>Profil saya</h3><button type="button" className="btn ghost sm" id="onbReplay" onClick={onReplay}>Lihat panduan</button></div>
         <div className="pavatar">
           <span className="bigav" id="bigav">{P.photo ? <img src={P.photo} alt="" /> : initials(user.name || user.email)}</span>
           <div>

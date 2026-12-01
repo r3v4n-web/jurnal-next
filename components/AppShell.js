@@ -4,6 +4,7 @@ import AbsenPage from './AbsenPage';
 import JurnalForm from './JurnalForm';
 import RiwayatJurnal from './RiwayatJurnal';
 import Profil from './Profil';
+import Onboarding from './Onboarding';
 import { IconClock, IconList, IconPen, IconUser } from './Icons';
 import * as db from '@/lib/data';
 import { initials } from '@/lib/utils';
@@ -24,6 +25,8 @@ export default function AppShell({ user, onLogout }) {
   const [editId, setEditId] = useState(null);
   const [qRaw, setQRaw] = useState('');
   const q = qRaw.trim().toLowerCase();
+  const [onb, setOnb] = useState(false);
+  const [onbChecked, setOnbChecked] = useState(false);
 
   const reload = useCallback(async () => {
     try { setData(await db.loadAll(uid)); setLoadErr(''); }
@@ -31,6 +34,14 @@ export default function AppShell({ user, onLogout }) {
   }, [uid]);
 
   useEffect(() => { reload(); }, [reload]);
+
+  // Tampilkan panduan sekali, setelah data pertama selesai dimuat.
+  useEffect(() => {
+    if (data && !onbChecked) {
+      setOnbChecked(true);
+      if (!db.onboardingSudah(user)) setOnb(true);
+    }
+  }, [data, onbChecked, user]);
 
   // Bungkus aksi: mengembalikan pesan error (string) atau '' kalau berhasil, lalu muat ulang data.
   const act = (fn, { after, toastError } = {}) => async (...args) => {
@@ -43,6 +54,17 @@ export default function AppShell({ user, onLogout }) {
 
   const go = (p) => { setPage(p); window.scrollTo(0, 0); };
   const openForm = (id) => { setEditId(id || null); go('form'); };
+
+  const closeOnb = () => { setOnb(false); db.tandaiOnboarding(uid); };
+  const finishOnb = async (f) => {
+    closeOnb();
+    go('absen');
+    const baru = { name: data.P.nama, nis: f.nis.trim() || data.P.nis, kelas: f.kelas.trim() || data.P.kelas,
+      tempat: f.tempat.trim() || data.P.tempat, pemb: f.pemb.trim() || data.P.pemb,
+      mulai: f.mulai || data.P.mulai, selesai: f.selesai || data.P.selesai };
+    const berubah = ['nis', 'kelas', 'tempat', 'pemb', 'mulai', 'selesai'].some((k) => baru[k] !== data.P[k]);
+    if (berubah) await act((x) => db.simpanProfil(uid, x), { toastError: true })(baru);
+  };
 
   if (!data) {
     return (
@@ -122,11 +144,13 @@ export default function AppShell({ user, onLogout }) {
               onSaveProfile={act((f) => db.simpanProfil(uid, f))}
               onPhoto={act((url) => db.gantiFotoProfil(uid, url, P.fotoPath), { toastError: true })}
               onChangePassword={(lama, baru) => db.gantiSandi(user.email, lama, baru)}
+              onReplay={() => setOnb(true)}
             />
           )}
         </main>
       </div>
       {toast && <div className="toast">{toast}</div>}
+      {onb && <Onboarding name={P.nama} P={P} onFinish={finishOnb} onSkip={closeOnb} />}
     </section>
   );
 }
