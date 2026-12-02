@@ -669,3 +669,17 @@ input[type=date],input[type=time]{min-height:1.6em}
   .onbcard{padding-bottom:0}
   .onbfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 }
+
+/* onboarding: tombol senada dengan tema (amber, bulat, ikon panah) */
+.onbskip{padding:5px 14px;font-size:13px}
+.onbact{gap:10px}
+.onbact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;font-size:14px;font-weight:700;min-height:44px}
+.onbact .btn .arr{width:16px;height:16px;flex:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.onbact .btn.ghost{flex:0 0 auto;padding-left:16px;padding-right:20px}
+.onbact .btn:not(.ghost){box-shadow:0 4px 14px #e8a33d55}
+.onbact .btn.fin{animation:pulse 2.6s ease-out 1s infinite}
+@media (hover:hover){
+  #onbNext:hover .arr-r{transform:translateX(4px)}
+  #onbBack:hover .arr-l{transform:translateX(-4px)}
+}
+@media (prefers-reduced-motion: reduce){.onbact .btn.fin{animation:none}}

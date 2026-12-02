@@ -8,6 +8,11 @@ const IconBook = (p) => (
   </svg>
 );
 
+const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const ArrowR = () => (<svg {...svg} className="arr arr-r"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>);
+const ArrowL = () => (<svg {...svg} className="arr arr-l"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>);
+const Check = () => (<svg {...svg} className="arr"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>);
+
 const STEPS = [
   {
     icon: IconBook,
@@ -57,7 +62,7 @@ export default function Onboarding({ name, P, onFinish, onSkip }) {
       <div className="onbcard">
         <div className="onbtop">
           <span className="onbstep">Langkah {i + 1} dari {STEPS.length}</span>
-          <button type="button" className="onbskip" id="onbSkip" onClick={onSkip}>Lewati</button>
+          <button type="button" className="btn ghost sm onbskip" id="onbSkip" onClick={onSkip}>Lewati</button>
         </div>
 
         <div className={'onbbody ' + (dir > 0 ? 'next' : 'prev')} key={i}>
@@ -89,9 +94,9 @@ export default function Onboarding({ name, P, onFinish, onSkip }) {
           </div>
   
           <div className="onbact">
-            {i > 0 && <button type="button" className="btn ghost" id="onbBack" onClick={() => go(i - 1)}>Kembali</button>}
-            <button type="button" className="btn" id="onbNext" onClick={() => (last ? onFinish(f) : go(i + 1))}>
-              {last ? 'Mulai sekarang' : 'Lanjut'}
+            {i > 0 && <button type="button" className="btn ghost" id="onbBack" onClick={() => go(i - 1)}><ArrowL />Kembali</button>}
+            <button type="button" className={'btn' + (last ? ' fin' : '')} id="onbNext" onClick={() => (last ? onFinish(f) : go(i + 1))}>
+              {last ? <>Mulai sekarang<Check /></> : <>Lanjut<ArrowR /></>}
             </button>
           </div>
         </div>
