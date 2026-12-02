@@ -1,4 +1,7 @@
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+
+const font = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font' });
 
 export const metadata = {
   title: 'Jurnal Prakerin',
@@ -9,7 +12,7 @@ export const viewport = { width: 'device-width', initialScale: 1, viewportFit: '
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
+    <html lang="id" className={font.variable}>
       <body>{children}</body>
     </html>
   );

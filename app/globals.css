@@ -705,3 +705,87 @@ input[type=date],input[type=time]{min-height:1.6em}
   .onbbody li{padding:5px 0}
   .onbdots{padding-top:10px}
 }
+
+/* =====================================================================
+   Redesain halaman setelah login: menu samping gelap, kartu lebih lega,
+   sapaan dan ringkasan di Absensi, tombol bawah di HP.
+   ===================================================================== */
+:root{--ink:#1c1510}
+body{font-family:var(--font),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#app{grid-template-columns:248px minmax(0,1fr)}
+#app button:focus-visible,#app input:focus-visible,#app textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* menu samping */
+#app .sb{background:var(--ink);color:#f1e9dc;border-right:1px solid #ffffff12}
+#app .sbtop{padding:22px 18px 18px;border-bottom:1px solid #ffffff14}
+#app .sbav{width:46px;height:46px;border-radius:14px;background:var(--accent);color:#1f1206}
+#app .sbname{font-size:15px;font-weight:700}
+#app .sbsub{opacity:.6}
+#app #side{margin-top:14px;padding:0 12px;gap:4px}
+#app #side button{position:relative;width:100%;padding:12px 14px;border-radius:10px;opacity:1;color:#d9cdb9}
+@media (hover:hover){#app #side button:hover{background:#ffffff12;padding-left:14px;color:#fff}}
+#app #side button.on{background:#2e2217;color:#f0b455}
+#app #side button.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+#app .sbfoot .btn{background:none;color:#d9cdb9;border:1px solid #ffffff2a;border-radius:10px}
+@media (hover:hover){#app .sbfoot .btn:hover{background:#ffffff12;color:#fff}}
+
+/* bilah atas */
+#app .bar{max-width:1040px;width:100%;margin:0 auto;background:none;padding:20px 32px 0}
+#app .search input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 16px}
+#app .topadd{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700}
+@media (hover:hover){#app .topadd:hover{filter:brightness(1.1)}}
+#app .av{width:38px;height:38px;border-radius:12px}
+
+/* isi */
+#app .content{max-width:1040px;width:100%;margin:0 auto;padding:22px 32px 48px}
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin:4px 0 22px}
+.hello h1{margin:0;font-size:clamp(22px,3.2vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.4px}
+.hello p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.kpi{display:flex;gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:88px}
+.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.prog{flex-basis:100%}
+.prog-t{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.prog-b{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog-b i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+#app .panel{border-radius:16px;padding:22px;border:1px solid var(--line);box-shadow:0 1px 2px #2a211810}
+#app .panel h3{font-size:17px;font-weight:700}
+#app .head{margin-bottom:14px}
+#app .ahead .clock{font-size:40px;font-weight:800;letter-spacing:-1px}
+#app .btn,#app .btn.sm{border-radius:10px}
+#app .cbtn{padding:12px 14px}
+
+/* kartu Masuk dan Pulang */
+#app .acard2{border-radius:14px;padding:16px;background:var(--input);border:1px solid var(--line);border-top:3px solid var(--accent)}
+#app .acard2.out{border-top-color:var(--brand)}
+@media (hover:hover){#app .acard2:hover{transform:none;box-shadow:none}}
+#app .ac-n{font-size:13px;font-weight:600;color:var(--muted)}
+#app .ac-time{font-size:26px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2}
+#app .libur{background:var(--input);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin-top:4px}
+
+@media(min-width:721px) and (max-width:1000px){
+#app{grid-template-columns:208px minmax(0,1fr)}
+#app .bar{padding:16px 20px 0}
+#app .content{padding:18px 20px 40px}
+}
+
+/* HP: menu jadi tab di bawah layar */
+@media(max-width:720px){
+#app .sbtop{padding:12px 16px;padding-right:96px;border:0}
+#app .sbav{width:38px;height:38px;border-radius:12px}
+#app #side{padding:0 0 env(safe-area-inset-bottom,0px);gap:0;background:var(--ink);border-top:1px solid #ffffff1a;box-shadow:none}
+#app #side button{border-radius:0;padding:10px 2px 9px;background:none}
+#app #side button.on::before{left:30%;right:30%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+#app .bar{padding:12px 16px 0}
+#app .content{padding:14px 16px 96px}
+#app .panel{padding:16px;border-radius:14px}
+#app .acard2{padding:12px}
+#app .ac-time{font-size:19px}
+#app .ac-n{font-size:12px}
+#app .ahead .clock{font-size:26px}
+.hello{margin-bottom:14px}
+.kpi{width:100%}
+.kpi div{flex:1;min-width:0;padding:9px 12px}
+}

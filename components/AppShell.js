@@ -7,7 +7,7 @@ import Profil from './Profil';
 import Onboarding from './Onboarding';
 import { IconClock, IconList, IconPen, IconUser } from './Icons';
 import * as db from '@/lib/data';
-import { initials } from '@/lib/utils';
+import { initials, todayWIB } from '@/lib/utils';
 
 const NAV = [
   ['absen', 'Absensi', 'Absensi', IconClock],
@@ -87,6 +87,21 @@ export default function AppShell({ user, onLogout }) {
   const avatar = P.photo ? <img src={P.photo} alt="" /> : initials(P.nama || user.email);
   const sub = [P.kelas, P.tempat].filter(Boolean).join(' · ') || 'Siswa Prakerin';
 
+  // Sapaan dan ringkasan di halaman Absensi.
+  const first = (P.nama || '').trim().split(/\s+/)[0] || 'Siswa';
+  const jam = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date()));
+  const sapa = jam < 11 ? 'Selamat pagi' : jam < 15 ? 'Selamat siang' : jam < 18 ? 'Selamat sore' : 'Selamat malam';
+  const hadir = A.filter((a) => a.in).length;
+  const libur = A.filter((a) => a.libur).length;
+  const DAY = 864e5;
+  const t0 = P.mulai ? Date.parse(P.mulai + 'T00:00:00Z') : NaN;
+  const t1 = P.selesai ? Date.parse(P.selesai + 'T00:00:00Z') : NaN;
+  const tn = Date.parse(todayWIB() + 'T00:00:00Z');
+  const prog = t1 > t0 ? {
+    total: Math.round((t1 - t0) / DAY) + 1,
+    ke: Math.min(Math.max(Math.floor((tn - t0) / DAY) + 1, 0), Math.round((t1 - t0) / DAY) + 1),
+  } : null;
+
   return (
     <section id="app">
       <aside className="sb">
@@ -114,11 +129,33 @@ export default function AppShell({ user, onLogout }) {
               onChange={(e) => setQRaw(e.target.value)} />
           </div>
           <div className="barr">
-            <a id="topAdd" onClick={() => openForm()}>+ Tambah jurnal</a>
+            <button type="button" id="topAdd" className="topadd" onClick={() => openForm()}>Tambah jurnal</button>
             <span className="av" id="topAv" style={{ cursor: 'pointer' }} title="Profil" onClick={() => go('profil')}>{avatar}</span>
           </div>
         </div>
         <main className="content">
+          {page === 'absen' && (
+            <header className="hello">
+              <div>
+                <h1>{sapa}, {first}</h1>
+                <p>{sub}</p>
+              </div>
+              <div className="kpi">
+                <div><b>{hadir}</b><span>Hari hadir</span></div>
+                <div><b>{J.length}</b><span>Jurnal</span></div>
+                <div><b>{libur}</b><span>Libur</span></div>
+              </div>
+              {prog && (
+                <div className="prog">
+                  <div className="prog-t">
+                    <span>{prog.ke < 1 ? 'Prakerin belum dimulai' : prog.ke >= prog.total ? 'Prakerin selesai' : `Hari ke-${prog.ke} dari ${prog.total}`}</span>
+                    <span>{Math.round((prog.ke / prog.total) * 100)}%</span>
+                  </div>
+                  <div className="prog-b"><i style={{ width: `${Math.round((prog.ke / prog.total) * 100)}%` }} /></div>
+                </div>
+              )}
+            </header>
+          )}
           {page === 'absen' && (
             <AbsenPage
               A={A} q={q}
