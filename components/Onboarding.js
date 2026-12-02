@@ -1,12 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { IconClock, IconList, IconPen, IconUser } from './Icons';
-
-const IconBook = (p) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>
-    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-  </svg>
-);
+import { IconClock, IconIn, IconList, IconOut, IconPen } from './Icons';
 
 const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const ArrowR = () => (<svg {...svg} className="arr arr-r"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>);
@@ -15,35 +9,73 @@ const Check = () => (<svg {...svg} className="arr"><path d="M5 12.5l4.5 4.5L19 7
 
 const STEPS = [
   {
-    icon: IconBook,
+    visual: 'menu',
     title: (n) => `Selamat datang, ${n}!`,
     text: 'Jurnal Prakerin membantu kamu mencatat absen dan kegiatan prakerin setiap hari. Yuk kenalan dengan fiturnya, cuma sekitar satu menit.',
   },
   {
-    icon: IconClock,
+    visual: 'absen',
     title: () => 'Absen dengan foto',
     text: 'Jam tercatat otomatis dari server, jadi tidak perlu diisi sendiri.',
     points: ['Tekan Absen datang saat tiba, lalu ambil foto selfie', 'Tekan Absen pulang saat selesai', 'Tidak masuk? Tekan Libur hari ini'],
   },
   {
-    icon: IconPen,
+    visual: 'jurnal',
     title: () => 'Tulis jurnal harian',
     text: 'Catat apa yang kamu kerjakan lewat menu Tambah jurnal.',
     points: ['Isi tanggal, jam datang dan pulang, serta kegiatan', 'Lampirkan foto sebagai bukti', 'Satu hari satu jurnal, bisa diedit atau dihapus'],
   },
   {
-    icon: IconList,
+    visual: 'riwayat',
     title: () => 'Lihat riwayat',
     text: 'Semua catatanmu tersimpan rapi dan mudah dicari.',
     points: ['Riwayat absensi ada di halaman Absensi', 'Riwayat jurnal ada di menu Riwayat', 'Cari tanggal atau kegiatan lewat kolom pencarian di atas'],
   },
   {
-    icon: IconUser,
+    visual: 'profil',
     title: () => 'Lengkapi profilmu',
     text: 'Boleh dikosongkan dulu, nanti bisa diisi di menu Profil.',
     profile: true,
   },
 ];
+
+// Pratinjau kecil layar aslinya di bagian atas kartu.
+function Visual({ kind, first }) {
+  if (kind === 'menu') return (
+    <>
+      <div className="mt t1"><IconClock /><span>Absensi</span></div>
+      <div className="mt t2"><IconPen /><span>Tambah</span></div>
+      <div className="mt t3"><IconList /><span>Riwayat</span></div>
+    </>
+  );
+  if (kind === 'absen') return (
+    <>
+      <div className="mt t1"><IconIn /><small>Masuk</small><b>07:58</b></div>
+      <div className="mt t2"><IconOut /><small>Pulang</small><b>16:03</b></div>
+    </>
+  );
+  if (kind === 'jurnal') return (
+    <div className="mt wide">
+      <div className="col"><small>Rabu, 2 Desember</small><i className="ln" /><i className="ln s" /></div>
+      <span className="ph" />
+    </div>
+  );
+  if (kind === 'riwayat') return (
+    <div className="mt wide">
+      <div className="col">
+        <div className="rw"><small>2 Des</small><i className="ln" /></div>
+        <div className="rw"><small>1 Des</small><i className="ln s" /></div>
+        <div className="rw"><small>30 Nov</small><i className="ln" /></div>
+      </div>
+    </div>
+  );
+  return (
+    <div className="mt wide">
+      <span className="av2">{(first[0] || 'S').toUpperCase()}</span>
+      <div className="col"><small>Profil siswa</small><i className="ln" /><i className="ln s" /></div>
+    </div>
+  );
+}
 
 export default function Onboarding({ name, P, onFinish, onSkip }) {
   const [i, setI] = useState(0);
@@ -52,7 +84,6 @@ export default function Onboarding({ name, P, onFinish, onSkip }) {
   const up = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const s = STEPS[i];
-  const Icon = s.icon;
   const last = i === STEPS.length - 1;
   const go = (n) => { setDir(n > i ? 1 : -1); setI(n); };
   const first = (name || '').split(' ')[0] || 'siswa';
@@ -65,8 +96,11 @@ export default function Onboarding({ name, P, onFinish, onSkip }) {
           <button type="button" className="btn ghost sm onbskip" id="onbSkip" onClick={onSkip}>Lewati</button>
         </div>
 
+        <div className={'onbhero ' + (dir > 0 ? 'next' : 'prev')} key={'h' + i} aria-hidden="true">
+          <Visual kind={s.visual} first={first} />
+        </div>
+
         <div className={'onbbody ' + (dir > 0 ? 'next' : 'prev')} key={i}>
-          <div className="onbico"><Icon /></div>
           <h2 id="onbTitle">{s.title(first)}</h2>
           {s.text && <p>{s.text}</p>}
           {s.points && (
