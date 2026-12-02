@@ -789,3 +789,10 @@ body{font-family:var(--font),Inter,system-ui,-apple-system,"Segoe UI",sans-serif
 .kpi{width:100%}
 .kpi div{flex:1;min-width:0;padding:9px 12px}
 }
+
+/* onboarding: ukuran kartu sama di semua langkah, isi dipusatkan */
+.onbcard{height:min(640px,100%)}
+.onbbody{display:flex;flex-direction:column}
+.onbbody>:first-child{margin-top:auto}
+.onbbody>:last-child{margin-bottom:auto}
+@media(max-width:720px){.onbcard{height:min(600px,100%)}}
