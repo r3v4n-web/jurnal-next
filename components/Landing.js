@@ -1,23 +1,31 @@
 'use client';
+import { IconIn, IconClock, IconPen, IconList, IconCal, IconFlame, IconDownload, IconShield } from './Icons';
 
-const BARIS_1 = ['Semangat', 'prakerin,'];
-const BARIS_2 = ['jangan', 'lupa', 'isi', 'jurnal.'];
+const BARIS_1 = ['Prakerin', 'lancar,'];
+const BARIS_2 = ['jurnal', 'anti', 'telat.'];
 
-// Bulatan cahaya besar yang melayang pelan di latar.
-const ORBS = [
-  { l: '8%', t: '18%', s: 220, d: 0, c: '#e8a33d' },
-  { l: '70%', t: '12%', s: 180, d: 2, c: '#f7c966' },
-  { l: '85%', t: '60%', s: 260, d: 4, c: '#b4600f' },
-  { l: '30%', t: '72%', s: 200, d: 1, c: '#e8a33d' },
-  { l: '55%', t: '40%', s: 120, d: 3, c: '#f7c966' },
+const FITUR = [
+  [IconIn, 'Absen selfie', 'Datang dan pulang dengan foto dari kamera, jam diambil dari server WIB.'],
+  [IconPen, 'Jurnal harian', 'Tulis kegiatan, jam kerja, dan lampirkan foto bukti dalam satu form.'],
+  [IconList, 'Riwayat & pencarian', 'Cari berdasarkan tanggal atau kegiatan, lalu filter 7 hari atau bulan ini.'],
+  [IconCal, 'Kalender kehadiran', 'Lihat hari hadir, libur, dan hari yang sudah ada jurnalnya sekilas.'],
+  [IconFlame, 'Streak hadir', 'Hitung hari berturut-turut kamu absen supaya makin semangat.'],
+  [IconClock, 'Progres prakerin', 'Pantau sudah hari ke berapa dari total masa prakerinmu.'],
+  [IconDownload, 'Ekspor CSV', 'Unduh absensi dan jurnal untuk bahan laporan akhir.'],
+  [IconShield, 'Data aman', 'Data tiap siswa terkunci, hanya kamu yang bisa membukanya.'],
 ];
 
-// Butiran debu kecil yang naik dari bawah.
-const DUST = Array.from({ length: 16 }, (_, i) => ({
-  l: `${(i * 37 + 7) % 100}%`,
-  s: 3 + (i % 4) * 2,
-  dur: 9 + (i % 5) * 2.5,
-  delay: (i * 0.9) % 8,
+const LANGKAH = [
+  ['Buat akun', 'Daftar dengan email, lengkapi profil prakerinmu.'],
+  ['Absen tiap hari', 'Ambil foto saat datang dan pulang.'],
+  ['Isi jurnal', 'Catat kegiatan sebelum pulang, laporan akhir tinggal ekspor.'],
+];
+
+const PETALS = Array.from({ length: 16 }, (_, i) => ({
+  l: `${(i * 23 + 5) % 100}%`,
+  s: 10 + (i % 4) * 4,
+  d: 11 + (i % 5) * 2,
+  w: (i * 1.3) % 10,
 }));
 
 export default function Landing({ go, leaving }) {
@@ -27,18 +35,15 @@ export default function Landing({ go, leaving }) {
 
   return (
     <section id="landing" className={leaving ? 'leaving' : ''}>
-      <div className="lbg" />
-      <div className="lshade" />
-      {ORBS.map((o, i) => (
-        <span key={i} className="orb" style={{ left: o.l, top: o.t, width: o.s, height: o.s, background: o.c, animationDelay: `${o.d}s` }} />
-      ))}
-      {DUST.map((d, i) => (
-        <span key={i} className="dust" style={{ left: d.l, width: d.s, height: d.s, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s` }} />
-      ))}
+      <div className="petals" aria-hidden="true">
+        {PETALS.map((p, i) => (
+          <i key={i} style={{ left: p.l, width: p.s, height: p.s * 0.8, animationDuration: `${p.d}s`, animationDelay: `-${p.w}s` }} />
+        ))}
+      </div>
 
       <div className="nav">
-        <div className="logo"><i></i>Jurnal Prakerin</div>
-        <div className="navr">
+        <div className="logo glass"><i></i>Jurnal Prakerin</div>
+        <div className="navr glass">
           <a data-go="login" onClick={() => go('login')}>Login</a>
           <button className="pill" data-go="daftar" onClick={() => go('daftar')}>Sign in</button>
         </div>
@@ -48,12 +53,38 @@ export default function Landing({ go, leaving }) {
         <h1>
           {BARIS_1.map((w, i) => kata(w, i))}
           <br />
-          {BARIS_2.map((w, i) => kata(w, i + BARIS_1.length, i === BARIS_2.length - 1 ? 'hl' : ''))}
+          {BARIS_2.map((w, i) => kata(w, i + BARIS_1.length))}
         </h1>
         <p>Absen dulu, lalu tulis kegiatan hari ini. Kalau rajin dicatat, laporan akhir jadi lebih gampang.</p>
         <div className="row">
           <button className="pill" data-go="login" onClick={() => go('login')}>Login</button>
           <button className="pill line" data-go="daftar" onClick={() => go('daftar')}>Sign in</button>
+        </div>
+      </div>
+
+      <div className="lsec">
+        <h2>Semua yang kamu butuh selama prakerin</h2>
+        <div className="fgrid">
+          {FITUR.map(([Icon, t, d]) => (
+            <div className="fbox glass" key={t}>
+              <Icon /><b>{t}</b><p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="lsec">
+        <h2>Cara pakainya</h2>
+        <div className="steps">
+          {LANGKAH.map(([t, d], i) => (
+            <div className="step glass" key={t}>
+              <span className="sn">{i + 1}</span><b>{t}</b><p>{d}</p>
+            </div>
+          ))}
+        </div>
+        <div className="cta glass">
+          <b>Siap mulai?</b>
+          <button className="pill" onClick={() => go('daftar')}>Buat akun gratis</button>
         </div>
       </div>
     </section>

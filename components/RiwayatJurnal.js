@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { fmt, ftab, iso } from '@/lib/utils';
+import { downloadCSV, fmt, ftab, iso } from '@/lib/utils';
 
 const FILTERS = [['all', 'Semua'], ['week', '7 hari terakhir'], ['month', 'Bulan ini']];
 
@@ -29,7 +29,7 @@ export default function RiwayatJurnal({ J, q, openForm, onDelete }) {
 
   return (
     <div id="pJurnal" className="panel">
-      <div className="head"><h3>Riwayat jurnal</h3></div>
+      <div className="head"><h3>Riwayat jurnal</h3><button type="button" className="btn ghost sm" disabled={!rows.length} onClick={() => downloadCSV('jurnal.csv', ['Tanggal', 'Datang', 'Pulang', 'Kegiatan'], rows.map((j) => [j.date, j.in, j.out, j.act]))}>Ekspor CSV</button></div>
       <div className="chips" id="chips">
         {FILTERS.map(([k, label]) => (
           <button key={k} data-f={k} className={'btn ghost sm' + (filter === k ? ' on' : '')} onClick={() => setFilter(k)}>{label}</button>

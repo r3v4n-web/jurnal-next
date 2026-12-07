@@ -4,12 +4,14 @@ import AbsenPage from './AbsenPage';
 import JurnalForm from './JurnalForm';
 import RiwayatJurnal from './RiwayatJurnal';
 import Profil from './Profil';
+import Beranda from './Beranda';
 import Onboarding from './Onboarding';
-import { IconClock, IconList, IconPen, IconUser } from './Icons';
+import { IconClock, IconHome, IconList, IconPen, IconUser } from './Icons';
 import * as db from '@/lib/data';
 import { initials, todayWIB } from '@/lib/utils';
 
 const NAV = [
+  ['beranda', 'Beranda', 'Beranda', IconHome],
   ['absen', 'Absensi', 'Absensi', IconClock],
   ['form', 'Tambah jurnal', 'Tambah', IconPen],
   ['jurnal', 'Riwayat jurnal', 'Riwayat', IconList],
@@ -21,7 +23,7 @@ export default function AppShell({ user, onLogout }) {
   const [data, setData] = useState(null); // { P, A, J }
   const [loadErr, setLoadErr] = useState('');
   const [toast, setToast] = useState('');
-  const [page, setPage] = useState('absen');
+  const [page, setPage] = useState('beranda');
   const [editId, setEditId] = useState(null);
   const [qRaw, setQRaw] = useState('');
   const q = qRaw.trim().toLowerCase();
@@ -58,7 +60,7 @@ export default function AppShell({ user, onLogout }) {
   const closeOnb = () => { setOnb(false); db.tandaiOnboarding(uid); };
   const finishOnb = async (f) => {
     closeOnb();
-    go('absen');
+    go('beranda');
     const baru = { name: data.P.nama, nis: f.nis.trim() || data.P.nis, kelas: f.kelas.trim() || data.P.kelas,
       tempat: f.tempat.trim() || data.P.tempat, pemb: f.pemb.trim() || data.P.pemb,
       mulai: f.mulai || data.P.mulai, selesai: f.selesai || data.P.selesai };
@@ -134,7 +136,7 @@ export default function AppShell({ user, onLogout }) {
           </div>
         </div>
         <main className="content">
-          {page === 'absen' && (
+          {page === 'beranda' && (
             <header className="hello">
               <div>
                 <h1>{sapa}, {first}</h1>
@@ -156,6 +158,7 @@ export default function AppShell({ user, onLogout }) {
               )}
             </header>
           )}
+          {page === 'beranda' && <Beranda A={A} J={J} go={go} openForm={openForm} />}
           {page === 'absen' && (
             <AbsenPage
               A={A} q={q}
