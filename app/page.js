@@ -12,10 +12,23 @@ export default function Home() {
   const [leaving, setLeaving] = useState(false);
 
   // Pindah halaman dengan animasi keluar dulu, baru tampilkan halaman berikutnya.
+  // Dari landing ke login/daftar: kamera "berjalan" masuk lewat gerbang sekolah.
   function go(next) {
     if (leaving || next === view) return;
+    const walk = view === 'landing' && next !== 'landing'
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const b = document.body.classList;
     setLeaving(true);
-    setTimeout(() => { setView(next); setLeaving(false); }, 420);
+    if (walk) b.add('enter');
+    setTimeout(() => {
+      setView(next);
+      setLeaving(false);
+      if (walk) {
+        b.remove('enter');
+        b.add('arrive');
+        setTimeout(() => b.remove('arrive'), 1100);
+      }
+    }, walk ? 1350 : 420);
   }
 
   // Efek riak saat tombol ditekan.
