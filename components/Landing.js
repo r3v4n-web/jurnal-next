@@ -21,11 +21,11 @@ const LANGKAH = [
   ['Isi jurnal', 'Catat kegiatan sebelum pulang, laporan akhir tinggal ekspor.'],
 ];
 
-const PETALS = Array.from({ length: 16 }, (_, i) => ({
-  l: `${(i * 23 + 5) % 100}%`,
-  s: 10 + (i % 4) * 4,
-  d: 11 + (i % 5) * 2,
-  w: (i * 1.3) % 10,
+const MOTES = Array.from({ length: 18 }, (_, i) => ({
+  l: `${(i * 29 + 6) % 100}%`,
+  s: 4 + (i % 4) * 3,
+  d: 12 + (i % 5) * 3,
+  w: (i * 1.7) % 12,
 }));
 
 export default function Landing({ go, leaving }) {
@@ -35,9 +35,10 @@ export default function Landing({ go, leaving }) {
 
   return (
     <section id="landing" className={leaving ? 'leaving' : ''}>
-      <div className="petals" aria-hidden="true">
-        {PETALS.map((p, i) => (
-          <i key={i} style={{ left: p.l, width: p.s, height: p.s * 0.8, animationDuration: `${p.d}s`, animationDelay: `-${p.w}s` }} />
+      <div className="sunbeam" aria-hidden="true" />
+      <div className="motes" aria-hidden="true">
+        {MOTES.map((m, i) => (
+          <i key={i} style={{ left: m.l, width: m.s, height: m.s, animationDuration: `${m.d}s`, animationDelay: `-${m.w}s` }} />
         ))}
       </div>
 

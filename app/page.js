@@ -12,28 +12,35 @@ export default function Home() {
   const [leaving, setLeaving] = useState(false);
 
   // Pindah halaman dengan animasi keluar dulu, baru tampilkan halaman berikutnya.
-  // Dari landing ke login/daftar: kamera "berjalan" masuk lewat gerbang sekolah.
+  // Dari landing ke login/daftar: setetes air jatuh di titik tombol, riaknya memenuhi layar.
   function go(next) {
     if (leaving || next === view) return;
-    const walk = view === 'landing' && next !== 'landing'
+    const fx = view === 'landing' && next !== 'landing'
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const b = document.body.classList;
     setLeaving(true);
-    if (walk) b.add('enter');
+    let splash = null;
+    if (fx) {
+      const [x, y] = window.__tap || [window.innerWidth / 2, window.innerHeight / 2];
+      splash = document.createElement('div');
+      splash.className = 'splash';
+      splash.style.cssText = `--x:${x}px;--y:${y}px`;
+      splash.innerHTML = '<svg class="sp-drop" viewBox="0 0 24 34"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#b6e3ff"/><stop offset="1" stop-color="#5db6f0"/></linearGradient></defs><path d="M12 1C12 1 2 15 2 23a10 10 0 0 0 20 0C22 15 12 1 12 1z" fill="url(#spg)"/><ellipse cx="8.5" cy="21" rx="2" ry="4" fill="#fff" opacity=".7"/></svg><i class="sp-ring"></i><i class="sp-ring r2"></i><i class="sp-ring r3"></i><i class="sp-water"></i>';
+      document.body.appendChild(splash);
+      b.add('enter');
+    }
     setTimeout(() => {
       setView(next);
       setLeaving(false);
-      if (walk) {
-        b.remove('enter');
-        b.add('arrive');
-        setTimeout(() => b.remove('arrive'), 1100);
-      }
-    }, walk ? 1350 : 420);
+      if (fx) b.remove('enter');
+    }, fx ? 1400 : 420);
+    if (fx) setTimeout(() => splash.remove(), 2300);
   }
 
   // Efek riak saat tombol ditekan.
   useEffect(() => {
     const onDown = (e) => {
+      window.__tap = [e.clientX, e.clientY];
       const b = e.target.closest && e.target.closest('.btn, .pill');
       if (!b || b.disabled) return;
       const r = b.getBoundingClientRect();
