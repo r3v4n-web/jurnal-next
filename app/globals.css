@@ -1011,3 +1011,13 @@ body.enter #landing .lsec{opacity:0;transition:opacity .4s}
 @keyframes mixIn{to{opacity:1}}
 @keyframes mixOut{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sunbeam,.motes{display:none}}
+
+/* ===== Versi ringan transisi untuk HP dan layar sentuh ===== */
+@media (max-width:900px),(pointer:coarse){
+body.enter{overflow:visible;touch-action:none}
+body.enter::before{animation:none;filter:none}
+.mx{display:none}
+body.enter #landing .nav,body.enter #landing .hero>*{filter:none;transition:opacity .5s ease-in}
+.mx-fill{-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;clip-path:circle(0 at var(--x) var(--y));animation:mixClip .8s cubic-bezier(.4,0,.2,1) .1s forwards,mixOut .6s ease-out 1.45s forwards}
+@keyframes mixClip{to{clip-path:circle(150vmax at var(--x) var(--y))}}
+}
