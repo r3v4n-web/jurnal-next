@@ -993,18 +993,21 @@ body:has(#landing)::before{background:linear-gradient(180deg,rgba(6,26,30,.4),rg
 @keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}85%{opacity:.4}100%{transform:translate(40px,-105vh);opacity:0}}
 body.enter{overflow:hidden}
 body.enter::before{animation:wobble 1.4s ease-in-out forwards}
-@keyframes wobble{0%{transform:scale(1)}40%{transform:scale(1.03);filter:blur(0)}100%{transform:scale(1.08);filter:blur(5px) brightness(1.15)}}
+@keyframes wobble{0%{transform:scale(1)}40%{transform:scale(1.03);filter:blur(0)}100%{transform:scale(1.06);filter:blur(6px) saturate(1.5) hue-rotate(18deg) brightness(1.1)}}
 body.enter .motes,body.enter .sunbeam{opacity:0;transition:opacity .4s}
-body.enter #landing .nav{animation:slideUpOut .5s ease-in forwards}
-body.enter #landing .hero>*{animation:outLeft .5s ease-in forwards}
+body.enter #landing .nav,body.enter #landing .hero>*{animation:none;filter:blur(10px);opacity:0;transition:filter .7s ease-in,opacity .7s ease-in}
 body.enter #landing .lsec{opacity:0;transition:opacity .4s}
 .splash{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
-.sp-drop{position:absolute;left:var(--x);top:-44px;width:22px;height:32px;margin-left:-11px;filter:drop-shadow(0 0 8px rgba(190,230,255,.9));animation:dropFall .55s cubic-bezier(.55,0,.95,.7) forwards}
-@keyframes dropFall{0%{transform:translateY(0);opacity:1}92%{opacity:1}100%{transform:translateY(calc(var(--y) + 46px)) scale(.7,1.2);opacity:0}}
-.sp-ring{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(160,225,255,.8),inset 0 0 16px rgba(160,225,255,.5);opacity:0;animation:ring 1.1s cubic-bezier(.15,.6,.3,1) .5s forwards}
-.sp-ring.r2{animation-delay:.63s}.sp-ring.r3{animation-delay:.78s}
-@keyframes ring{0%{opacity:.95;width:16px;height:16px}100%{opacity:0;width:240vmax;height:240vmax}}
-.sp-water{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),rgba(215,245,255,.82),rgba(120,200,235,.74) 50%,rgba(50,150,190,.8));-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);clip-path:circle(0 at var(--x) var(--y));animation:fill .8s cubic-bezier(.4,0,.2,1) .55s forwards,drain .7s ease-out 1.5s forwards}
-@keyframes fill{to{clip-path:circle(150vmax at var(--x) var(--y))}}
-@keyframes drain{to{opacity:0}}
+.mx{position:absolute;left:var(--x);top:var(--y);width:14vmax;height:14vmax;border-radius:50%;opacity:0;mix-blend-mode:screen;filter:blur(26px);transform:translate(-50%,-50%) scale(.1);animation:mixGrow 1.25s cubic-bezier(.4,0,.2,1) forwards}
+.mx.a{background:radial-gradient(circle,#c8f27a 0,rgba(200,242,122,0) 68%);--dx:-18vmax;--dy:-10vmax}
+.mx.b{background:radial-gradient(circle,#ffd48a 0,rgba(255,212,138,0) 68%);--dx:20vmax;--dy:-8vmax;animation-delay:.08s}
+.mx.c{background:radial-gradient(circle,#8ec5f2 0,rgba(142,197,242,0) 68%);--dx:-12vmax;--dy:14vmax;animation-delay:.16s}
+.mx.d{background:radial-gradient(circle,#7fe0ae 0,rgba(127,224,174,0) 68%);--dx:16vmax;--dy:12vmax;animation-delay:.24s}
+@keyframes mixGrow{
+0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+20%{opacity:1}
+100%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(9)}}
+.mx-fill{position:absolute;inset:0;background:linear-gradient(135deg,rgba(217,245,154,.85),rgba(142,197,242,.8) 50%,rgba(255,212,138,.85));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);opacity:0;animation:mixIn .6s ease-in .5s forwards,mixOut .75s ease-out 1.45s forwards}
+@keyframes mixIn{to{opacity:1}}
+@keyframes mixOut{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sunbeam,.motes{display:none}}

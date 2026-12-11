@@ -12,7 +12,7 @@ export default function Home() {
   const [leaving, setLeaving] = useState(false);
 
   // Pindah halaman dengan animasi keluar dulu, baru tampilkan halaman berikutnya.
-  // Dari landing ke login/daftar: setetes air jatuh di titik tombol, riaknya memenuhi layar.
+  // Dari landing ke login/daftar: warna-warna berbaur dari titik tombol sampai memenuhi layar.
   function go(next) {
     if (leaving || next === view) return;
     const fx = view === 'landing' && next !== 'landing'
@@ -25,7 +25,7 @@ export default function Home() {
       splash = document.createElement('div');
       splash.className = 'splash';
       splash.style.cssText = `--x:${x}px;--y:${y}px`;
-      splash.innerHTML = '<svg class="sp-drop" viewBox="0 0 24 34"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#b6e3ff"/><stop offset="1" stop-color="#5db6f0"/></linearGradient></defs><path d="M12 1C12 1 2 15 2 23a10 10 0 0 0 20 0C22 15 12 1 12 1z" fill="url(#spg)"/><ellipse cx="8.5" cy="21" rx="2" ry="4" fill="#fff" opacity=".7"/></svg><i class="sp-ring"></i><i class="sp-ring r2"></i><i class="sp-ring r3"></i><i class="sp-water"></i>';
+      splash.innerHTML = '<i class="mx a"></i><i class="mx b"></i><i class="mx c"></i><i class="mx d"></i><i class="mx-fill"></i>';
       document.body.appendChild(splash);
       b.add('enter');
     }
