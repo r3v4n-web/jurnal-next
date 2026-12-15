@@ -6,7 +6,7 @@ import RiwayatJurnal from './RiwayatJurnal';
 import Profil from './Profil';
 import Beranda from './Beranda';
 import Onboarding from './Onboarding';
-import { IconClock, IconHome, IconList, IconPen, IconUser } from './Icons';
+import { IconClock, IconHome, IconList, IconLogout, IconPen, IconUser } from './Icons';
 import * as db from '@/lib/data';
 import { initials, todayWIB } from '@/lib/utils';
 
@@ -133,6 +133,10 @@ export default function AppShell({ user, onLogout }) {
           <div className="barr">
             <button type="button" id="topAdd" className="topadd" onClick={() => openForm()}>Tambah jurnal</button>
             <span className="av" id="topAv" style={{ cursor: 'pointer' }} title="Profil" onClick={() => go('profil')}>{avatar}</span>
+            <button type="button" className="baroutm" aria-label="Keluar" title="Keluar"
+              onClick={() => { if (window.confirm('Keluar dari akun?')) onLogout(); }}>
+              <IconLogout />
+            </button>
           </div>
         </div>
         <main className="content">
