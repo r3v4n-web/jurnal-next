@@ -1065,3 +1065,7 @@ body.enter #landing .nav,body.enter #landing .hero>*{filter:none;transition:opac
 .camonly{display:none}
 @media(pointer:coarse){.camonly{display:inline-flex}}
 .perr{min-height:0;margin-top:6px}
+
+/* ===== Hari libur di riwayat jurnal ===== */
+.tw tr.rlibur td{background:rgba(142,197,242,.12)}
+.lbbadge{display:inline-block;padding:2px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(142,197,242,.28);border:1px solid rgba(142,197,242,.55);color:#d9efff}

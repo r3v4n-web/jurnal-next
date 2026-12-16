@@ -179,7 +179,7 @@ export default function AppShell({ user, onLogout }) {
             />
           )}
           {page === 'jurnal' && (
-            <RiwayatJurnal J={J} q={q} openForm={openForm}
+            <RiwayatJurnal J={J} A={A} q={q} openForm={openForm} onGoAbsen={() => go('absen')}
               onDelete={act((j) => db.hapusJurnal(j), { toastError: true })} />
           )}
           {page === 'profil' && (
