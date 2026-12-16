@@ -1050,3 +1050,18 @@ body.enter #landing .nav,body.enter #landing .hero>*{filter:none;transition:opac
 #app #side button.on{background:rgba(255,255,255,.18);color:var(--sakura);box-shadow:none}
 #app #side button.on::before{display:none}
 }
+
+/* ===== Form jurnal: jam otomatis, pemilih foto ===== */
+.tbox.tlock{background:rgba(255,255,255,.06);cursor:default}
+.tval{font-size:20px;font-weight:600;padding-top:4px;min-height:34px;color:#fff}
+.tbox.tlock span::after{content:" · otomatis";color:var(--muted);font-weight:500}
+.jnote{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.45;border:1px solid var(--line)}
+.jnote.ok{background:rgba(127,224,174,.14);border-color:rgba(127,224,174,.4);color:#d5f7e5}
+.jnote.warn{background:rgba(255,200,120,.14);border-color:rgba(255,200,120,.45);color:#ffe3b8}
+.dz{user-select:none;-webkit-tap-highlight-color:transparent}
+.dz.drag{border-color:var(--sakura);background:rgba(185,236,122,.16)}
+.dz:focus-visible{outline:2px solid var(--sakura);outline-offset:2px}
+.photobtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.camonly{display:none}
+@media(pointer:coarse){.camonly{display:inline-flex}}
+.perr{min-height:0;margin-top:6px}

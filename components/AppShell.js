@@ -173,7 +173,7 @@ export default function AppShell({ user, onLogout }) {
           )}
           {page === 'form' && (
             <JurnalForm
-              key={editId || 'baru'} journals={J} editing={J.find((j) => j.id === editId)}
+              key={editId || 'baru'} journals={J} absen={A} onGoAbsen={() => go('absen')} editing={J.find((j) => j.id === editId)}
               onSave={act((f, editing) => db.simpanJurnal(uid, f, editing), { after: () => go('jurnal') })}
               onCancel={() => go('jurnal')}
             />

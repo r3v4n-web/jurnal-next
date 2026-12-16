@@ -20,8 +20,8 @@ export default function Beranda({ A, J, go, openForm }) {
 
   const todo = [];
   if (!ta) todo.push(['Kamu belum absen hari ini', 'Absen sekarang', () => go('absen')]);
-  else if (ta.in && !ta.out && !ta.libur) todo.push(['Jangan lupa absen pulang nanti', 'Buka absensi', () => go('absen')]);
-  if (!tj && !(ta && ta.libur)) todo.push(['Jurnal hari ini belum diisi', 'Tulis jurnal', () => openForm()]);
+  else if (ta.in && !ta.out && !ta.libur) todo.push(['Jangan lupa absen pulang, lalu tulis jurnal', 'Buka absensi', () => go('absen')]);
+  if (!tj && ta && ta.out && !ta.libur) todo.push(['Sudah absen pulang. Tulis jurnal hari ini sebelum hari berganti', 'Tulis jurnal', () => openForm()]);
   if (!todo.length) todo.push(['Semua tugas hari ini beres. Mantap!', '', null]);
 
   const TILES = [

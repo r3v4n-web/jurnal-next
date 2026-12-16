@@ -1,8 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { shrink } from '@/lib/utils';
 
-// Jendela foto absen: kamera langsung, dengan cadangan pilih file.
+// Jendela foto absen: hanya dari kamera langsung (tanpa unggah file) agar bukti kehadiran asli.
 export default function PhotoModal({ kind, onClose, onSubmit }) {
   const vid = useRef(null);
   const stream = useRef(null);
@@ -27,7 +26,7 @@ export default function PhotoModal({ kind, onClose, onSubmit }) {
     setMsg('Membuka kamera...');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setState('fail');
-      setMsg('Browser ini tidak mendukung kamera langsung. Pilih foto dari file.');
+      setMsg('Browser ini tidak mendukung kamera langsung. Buka lewat Chrome atau Safari versi terbaru.');
       return;
     }
     try {
@@ -43,7 +42,7 @@ export default function PhotoModal({ kind, onClose, onSubmit }) {
     } catch {
       if (my !== token.current) return;
       setState('fail');
-      setMsg('Kamera tidak bisa dibuka (izin ditolak atau kamera tidak ada). Pilih foto dari file.');
+      setMsg('Kamera tidak bisa dibuka. Izinkan akses kamera di browser, lalu tekan Coba lagi.');
     }
   }, []);
 
@@ -62,15 +61,6 @@ export default function PhotoModal({ kind, onClose, onSubmit }) {
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
     stop();
     setPhoto(c.toDataURL('image/jpeg', 0.7));
-    setErr('');
-  }
-
-  async function pickFile(e) {
-    const f = e.target.files[0];
-    if (!f) return;
-    stop();
-    token.current++;
-    setPhoto(await shrink(f, 480, 0.65));
     setErr('');
   }
 
@@ -107,12 +97,12 @@ export default function PhotoModal({ kind, onClose, onSubmit }) {
         <div className="camrow">
           {photo ? (
             <button type="button" className="btn ghost" id="pmRetake" onClick={start}>Ulangi</button>
+          ) : state === 'fail' ? (
+            <button type="button" className="btn" id="pmRetry" onClick={start}>Coba lagi</button>
           ) : (
             <button type="button" className="btn" id="pmShot" disabled={state !== 'live'} onClick={shot}>Ambil foto</button>
           )}
-          <label className="btn ghost" htmlFor="pmFile">Pilih dari file</label>
         </div>
-        <input type="file" id="pmFile" accept="image/*" capture="user" className="hide" onChange={pickFile} />
         <div className="err" id="pmErr">{err}</div>
         <div className="mact">
           <button className="btn ghost" id="pmCancel" type="button" onClick={close}>Batal</button>

@@ -15,15 +15,21 @@ const STEPS = [
   },
   {
     visual: 'absen',
-    title: () => 'Absen dengan foto',
-    text: 'Jam tercatat otomatis dari server, jadi tidak perlu diisi sendiri.',
-    points: ['Tekan Absen datang saat tiba, lalu ambil foto selfie', 'Tekan Absen pulang saat selesai', 'Tidak masuk? Tekan Libur hari ini'],
+    title: () => 'Absen datang sampai pulang',
+    text: 'Jam tercatat otomatis dari server, jadi tidak perlu diisi sendiri. Fotonya harus langsung dari kamera.',
+    points: ['Tekan Absen datang saat tiba, lalu ambil selfie dari kamera', 'Saat selesai, tekan Absen pulang (harus sebelum menulis jurnal)', 'Tidak masuk? Tekan Libur hari ini'],
+  },
+  {
+    visual: 'menu',
+    title: () => 'Urutan yang benar tiap hari',
+    text: 'Ikuti alur ini supaya jam di jurnalmu selalu cocok dengan absen.',
+    points: ['Pagi: absen datang dengan foto', 'Selama prakerin: catat apa yang kamu kerjakan', 'Selesai: absen pulang', 'Sebelum hari berganti: tulis jurnal hari itu'],
   },
   {
     visual: 'jurnal',
-    title: () => 'Tulis jurnal harian',
-    text: 'Catat apa yang kamu kerjakan lewat menu Tambah jurnal.',
-    points: ['Isi tanggal, jam datang dan pulang, serta kegiatan', 'Lampirkan foto sebagai bukti', 'Satu hari satu jurnal, bisa diedit atau dihapus'],
+    title: () => 'Tulis jurnal setelah absen pulang',
+    text: 'Buka menu Tambah jurnal setelah absen pulang dan sebelum hari berganti.',
+    points: ['Jam datang dan pulang terisi otomatis dari riwayat absenmu', 'Isi kegiatan dan lampirkan foto bukti dari galeri atau kamera', 'Satu hari satu jurnal, bisa diedit atau dihapus'],
   },
   {
     visual: 'riwayat',
