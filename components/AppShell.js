@@ -6,6 +6,7 @@ import RiwayatJurnal from './RiwayatJurnal';
 import Profil from './Profil';
 import Beranda from './Beranda';
 import Onboarding from './Onboarding';
+import AdminPanel from './AdminPanel';
 import { IconClock, IconHome, IconList, IconLogout, IconPen, IconUser } from './Icons';
 import * as db from '@/lib/data';
 import { initials, todayWIB } from '@/lib/utils';
@@ -41,7 +42,7 @@ export default function AppShell({ user, onLogout }) {
   useEffect(() => {
     if (data && !onbChecked) {
       setOnbChecked(true);
-      if (!db.onboardingSudah(user)) setOnb(true);
+      if (data.P.role === 'siswa' && !db.onboardingSudah(user)) setOnb(true);
     }
   }, [data, onbChecked, user]);
 
@@ -82,6 +83,11 @@ export default function AppShell({ user, onLogout }) {
         ) : <p>Memuat data...</p>}
       </div>
     );
+  }
+
+  // Admin dan pembimbing melihat panel semua siswa, bukan halaman jurnal pribadi.
+  if (data.P.role === 'admin' || data.P.role === 'pembimbing') {
+    return <AdminPanel me={{ name: data.P.nama, role: data.P.role, email: user.email }} onLogout={onLogout} />;
   }
 
   const { P, A, J } = data;

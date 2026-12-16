@@ -1069,3 +1069,36 @@ body.enter #landing .nav,body.enter #landing .hero>*{filter:none;transition:opac
 /* ===== Hari libur di riwayat jurnal ===== */
 .tw tr.rlibur td{background:rgba(142,197,242,.12)}
 .lbbadge{display:inline-block;padding:2px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(142,197,242,.28);border:1px solid rgba(142,197,242,.55);color:#d9efff}
+
+/* ===== Panel admin / pembimbing ===== */
+.admwrap{max-width:1200px;margin:0 auto;padding:16px 16px 48px;color:#fff}
+.admbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:22px;margin-bottom:16px;flex-wrap:wrap}
+.admwho{display:flex;align-items:center;gap:12px;min-width:0}
+.admwho div{display:flex;flex-direction:column;min-width:0}
+.admwho small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admact{display:flex;gap:8px;align-items:center}
+.admact .btn{display:inline-flex;align-items:center;gap:6px}
+.admact svg{width:16px;height:16px}
+.admkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.admkpi .glass{padding:16px 18px;display:flex;flex-direction:column;gap:2px;border-radius:20px}
+.admkpi b{font-size:28px;letter-spacing:-.02em}
+.admkpi span{color:var(--muted);font-size:13px}
+.admtools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.admtools input[type=search]{flex:1;min-width:220px}
+select{background:var(--input);color:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;font-size:14px}
+select option{color:#0a1c20;background:#fff}
+.admtools input[type=date]{min-width:150px}
+.admback{margin-bottom:12px}
+.admhead{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.admhead h2{margin:0 0 4px;font-size:clamp(22px,3.5vw,30px)}
+.admhead p{margin:2px 0}
+.bigav{width:64px;height:64px;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.bd{display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.bd.ok{background:rgba(127,224,174,.2);border-color:rgba(127,224,174,.5);color:#d5f7e5}
+.bd.lb{background:rgba(142,197,242,.25);border-color:rgba(142,197,242,.55);color:#d9efff}
+.bd.no{background:rgba(255,200,120,.18);border-color:rgba(255,200,120,.5);color:#ffe3b8}
+.tcell{display:inline-flex;align-items:center;gap:8px}
+.th{cursor:zoom-in}
+.sub2{display:block;color:var(--muted);font-size:12px}
+.zoomimg{max-width:92vw;max-height:88vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@media(max-width:720px){.admwrap{padding:12px 12px 40px}.admhead{flex-direction:column;align-items:flex-start}.admkpi{grid-template-columns:repeat(2,1fr)}.admtools>*{flex:1 1 100%}}
